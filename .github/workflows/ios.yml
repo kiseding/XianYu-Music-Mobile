@@ -12,8 +12,13 @@ on:
 jobs:
   build-ios:
     name: Flutter iOS build（未签名 ipa）
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
+      - name: Verify Intel Mac
+        run: |
+          uname -m
+          test "$(uname -m)" = x86_64
+
       - name: Checkout
         uses: actions/checkout@v6
         with:
@@ -21,9 +26,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Rust
-        # xianyu_core.podspec 的 script_phase 会在 Xcode 构建期调用
-        # scripts/ios-rust-hook.sh → cargo build --target aarch64-apple-ios，
-        # 因此 Runner 上必须预装该 rustup target。
+        # scripts/ios-rust-hook.sh 需要 iOS 真机编译目标。
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios
@@ -53,6 +56,9 @@ jobs:
         # --no-codesign：CI 无签名证书，先出未签名包；
         # 侧载工具（Sideloadly 等）安装时会用自己的证书重新签名。
         # Runner scheme 会连带构建 XianYuWidget 扩展。
+        env:
+          # 复用上一步的真机 framework，避免 Xcode 在不同环境下重复编译。
+          XIANMU_SKIP_RUST: "1"
         run: |
           flutter build ios --release --no-codesign
           test -s build/ios/iphoneos/Runner.app/Frameworks/xianyu_core.framework/xianyu_core

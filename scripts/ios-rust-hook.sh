@@ -34,6 +34,9 @@ fi
 
 command -v cargo >/dev/null 2>&1 || { echo "[ios-rust-hook] cargo not found in PATH" >&2; exit 1; }
 
+# 与 Podfile 和下方 Info.plist 一致，让 rustc 和原生 C 依赖使用相同的部署目标。
+export IPHONEOS_DEPLOYMENT_TARGET=15.0
+
 FRAMEWORK="$SRC/ios/Frameworks/xianyu_core.framework"
 mkdir -p "$FRAMEWORK"
 
