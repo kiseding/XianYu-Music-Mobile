@@ -15,8 +15,9 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
+          submodules: true
           persist-credentials: false
 
       - name: Setup Rust
@@ -44,11 +45,17 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      # CocoaPods 在 pod install 时就需要找到 vendored_frameworks 指向的文件。
+      - name: Build Rust framework
+        run: bash scripts/ios-rust-hook.sh
+
       - name: Build iOS（未签名）
         # --no-codesign：CI 无签名证书，先出未签名包；
         # 侧载工具（Sideloadly 等）安装时会用自己的证书重新签名。
         # Runner scheme 会连带构建 XianYuWidget 扩展。
-        run: flutter build ios --release --no-codesign
+        run: |
+          flutter build ios --release --no-codesign
+          test -s build/ios/iphoneos/Runner.app/Frameworks/xianyu_core.framework/xianyu_core
 
       - name: Package unsigned ipa
         run: |

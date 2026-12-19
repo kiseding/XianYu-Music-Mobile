@@ -806,9 +806,11 @@ packages:
   liquid_droplet_glass:
     dependency: "direct main"
     description:
-      path: "../liquid_droplet_glass"
-      relative: true
-    source: path
+      path: "."
+      ref: 011ffde5390ecb9d55dc8c05889e04babc1ee53e
+      resolved-ref: 011ffde5390ecb9d55dc8c05889e04babc1ee53e
+      url: "https://github.com/TaXiaoQi/liquid_droplet_glass.git"
+    source: git
     version: "0.1.0"
   liquid_glass_widgets:
     dependency: "direct main"

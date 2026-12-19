@@ -36,9 +36,11 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # 液态玻璃水滴指示器独立效果库（本地仓，同根目录）
+  # 液态玻璃水滴指示器：固定与应用着色器配套的版本。
   liquid_droplet_glass:
-    path: ../liquid_droplet_glass
+    git:
+      url: https://github.com/TaXiaoQi/liquid_droplet_glass.git
+      ref: 011ffde5390ecb9d55dc8c05889e04babc1ee53e
 
   # 国际化：本地化代理 + intl 复数/日期格式化
   flutter_localizations:
